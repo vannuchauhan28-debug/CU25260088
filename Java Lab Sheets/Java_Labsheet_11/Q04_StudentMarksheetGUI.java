@@ -1,0 +1,5 @@
+import javax.swing.*;
+import java.awt.*;
+public class Q04_StudentMarksheetGUI {
+  public static void main(String[] args){SwingUtilities.invokeLater(()->{JFrame f=new JFrame("Student Marksheet");JTextField name=new JTextField(),m1=new JTextField(),m2=new JTextField(),m3=new JTextField();JLabel output=new JLabel("Enter marks (0-100)");JButton calc=new JButton("Show Result");f.setLayout(new GridLayout(6,2,8,8));f.add(new JLabel("Student name:"));f.add(name);f.add(new JLabel("Subject 1:"));f.add(m1);f.add(new JLabel("Subject 2:"));f.add(m2);f.add(new JLabel("Subject 3:"));f.add(m3);f.add(calc);f.add(output);calc.addActionListener(e->{try{int x=Integer.parseInt(m1.getText()),y=Integer.parseInt(m2.getText()),z=Integer.parseInt(m3.getText());if(x<0||y<0||z<0||x>100||y>100||z>100)throw new NumberFormatException();output.setText(String.format("Average: %.2f%%",(x+y+z)/3.0));}catch(NumberFormatException ex){output.setText("Enter marks from 0 to 100");}});f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);f.setSize(400,260);f.setLocationRelativeTo(null);f.setVisible(true);});}
+}

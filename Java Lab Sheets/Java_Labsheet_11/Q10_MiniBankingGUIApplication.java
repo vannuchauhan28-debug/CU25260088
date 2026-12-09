@@ -1,0 +1,6 @@
+import javax.swing.*;
+import java.awt.*;
+public class Q10_MiniBankingGUIApplication {
+  public static void main(String[] args){SwingUtilities.invokeLater(()->{JFrame f=new JFrame("Mini Banking");JTextField amount=new JTextField();JLabel balanceLabel=new JLabel("Balance: $1000.00");double[] balance={1000};JButton deposit=new JButton("Deposit"),withdraw=new JButton("Withdraw");JLabel status=new JLabel("Enter amount");deposit.addActionListener(e->transact(amount,balance,balanceLabel,status,true));withdraw.addActionListener(e->transact(amount,balance,balanceLabel,status,false));f.setLayout(new GridLayout(4,2,8,8));f.add(new JLabel("Amount:"));f.add(amount);f.add(deposit);f.add(withdraw);f.add(balanceLabel);f.add(status);f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);f.setSize(380,190);f.setLocationRelativeTo(null);f.setVisible(true);});}
+  static void transact(JTextField field,double[] balance,JLabel label,JLabel status,boolean deposit){try{double amount=Double.parseDouble(field.getText());if(amount<=0)throw new NumberFormatException();if(!deposit&&amount>balance[0]){status.setText("Insufficient funds");return;}balance[0]+=deposit?amount:-amount;label.setText(String.format("Balance: $%.2f",balance[0]));status.setText(deposit?"Deposit successful":"Withdrawal successful");}catch(NumberFormatException e){status.setText("Enter a positive amount");}}
+}
