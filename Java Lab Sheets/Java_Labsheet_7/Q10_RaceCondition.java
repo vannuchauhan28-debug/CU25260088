@@ -1,0 +1,1 @@
+public class Q10_RaceCondition { static int count=0; public static void main(String[] a) throws Exception { Runnable r=()->{for(int i=0;i<1000;i++)count++;}; Thread a1=new Thread(r),a2=new Thread(r);a1.start();a2.start();a1.join();a2.join();System.out.println(count); } }

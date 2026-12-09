@@ -1,0 +1,1 @@
+public class Q06_IsAliveStatus { public static void main(String[] a) throws Exception { Thread t=new Thread(()->{try{Thread.sleep(100);}catch(Exception e){}}); t.start(); System.out.println("Alive: "+t.isAlive()); t.join(); System.out.println("Alive: "+t.isAlive()); } }

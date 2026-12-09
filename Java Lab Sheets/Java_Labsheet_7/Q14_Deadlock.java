@@ -1,0 +1,1 @@
+public class Q14_Deadlock { public static void main(String[] a){Object x=new Object(),y=new Object();Thread t1=new Thread(()->{synchronized(x){System.out.println("T1: x");synchronized(y){System.out.println("T1: y");}}});Thread t2=new Thread(()->{synchronized(x){System.out.println("T2: x");synchronized(y){System.out.println("T2: y");}}});t1.start();t2.start();} }

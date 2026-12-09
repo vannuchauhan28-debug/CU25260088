@@ -1,0 +1,1 @@
+public class Q13_ProducerConsumer { public static void main(String[] a){Object lock=new Object(); Thread producer=new Thread(()->{synchronized(lock){System.out.println("Produced");lock.notify();}});Thread consumer=new Thread(()->{synchronized(lock){try{lock.wait();System.out.println("Consumed");}catch(Exception e){}}});consumer.start();producer.start();} }

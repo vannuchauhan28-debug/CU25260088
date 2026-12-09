@@ -1,0 +1,1 @@
+public class Q07_JoinLongRunningTask { public static void main(String[] a) throws Exception { Thread t=new Thread(()->{try{Thread.sleep(200);}catch(Exception e){}}); t.start(); t.join(); System.out.println("Task completed"); } }

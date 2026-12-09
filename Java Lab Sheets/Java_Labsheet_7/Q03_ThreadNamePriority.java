@@ -1,0 +1,1 @@
+public class Q03_ThreadNamePriority { public static void main(String[] a) { Thread t=new Thread(()->System.out.println("Name: "+Thread.currentThread().getName()),"Worker"); t.setPriority(Thread.MAX_PRIORITY); t.start(); } }

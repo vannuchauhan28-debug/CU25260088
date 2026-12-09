@@ -1,0 +1,1 @@
+public class Q15_DeadlockFixed { public static void main(String[] a){Object shared=new Object();Thread t1=new Thread(()->{synchronized(shared){System.out.println("T1 completed");}});Thread t2=new Thread(()->{synchronized(shared){System.out.println("T2 completed");}});t1.start();t2.start();} }

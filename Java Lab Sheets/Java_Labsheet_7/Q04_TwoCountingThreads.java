@@ -1,0 +1,1 @@
+public class Q04_TwoCountingThreads { public static void main(String[] a) { Runnable r=()->{for(int i=1;i<=3;i++)System.out.println(Thread.currentThread().getName()+" "+i);}; new Thread(r,"A").start(); new Thread(r,"B").start(); } }

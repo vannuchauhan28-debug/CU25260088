@@ -1,0 +1,1 @@
+public class Q09_MultiplePriorities { public static void main(String[] a) { for(int i=1;i<=3;i++){ Thread t=new Thread(()->System.out.println(Thread.currentThread().getName()+" priority="+Thread.currentThread().getPriority()),"T"+i); t.setPriority(i*3); t.start(); } } }

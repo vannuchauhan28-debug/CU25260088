@@ -1,0 +1,1 @@
+public class Q11_SynchronizedWithdrawal { static int balance=1000; synchronized static void withdraw(int amount){if(balance>=amount){balance-=amount;System.out.println("Balance: "+balance);}else System.out.println("Insufficient balance");} public static void main(String[] a){new Thread(()->withdraw(400)).start();new Thread(()->withdraw(700)).start();} }

@@ -1,0 +1,1 @@
+public class Q12_SynchronizedBlock { static int count=0; public static void main(String[] a)throws Exception{Object lock=new Object();Runnable r=()->{synchronized(lock){count++;}};Thread t1=new Thread(r),t2=new Thread(r);t1.start();t2.start();t1.join();t2.join();System.out.println(count);} }
